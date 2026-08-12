@@ -287,19 +287,10 @@ public class BasicKubeBlock extends Block implements SimpleWaterloggedBlock {
 		} else {
 			super.fallOn(level, state, pos, entity, fallDistance);
 		}
-	}
 
-	@Override
-	public void updateEntityMovementAfterFallOn(BlockGetter level, Entity entity) {
 		if (blockBuilder.afterFallenOnCallback != null) {
 			var callbackJS = new AfterEntityFallenOnBlockCallback(level, entity);
 			safeCallback(entity, blockBuilder.afterFallenOnCallback, callbackJS, "Error while bouncing entity from custom block ");
-			// if they did not change the entity's velocity, then use the default method to reset the velocity.
-			if (!callbackJS.hasChangedVelocity()) {
-				super.updateEntityMovementAfterFallOn(level, entity);
-			}
-		} else {
-			super.updateEntityMovementAfterFallOn(level, entity);
 		}
 	}
 

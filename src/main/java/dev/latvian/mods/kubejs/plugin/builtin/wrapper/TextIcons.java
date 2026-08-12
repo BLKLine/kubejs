@@ -1,6 +1,5 @@
 package dev.latvian.mods.kubejs.plugin.builtin.wrapper;
 
-import dev.latvian.mods.betteradvancedtooltips.BATIcons;
 import dev.latvian.mods.kubejs.KubeJS;
 import net.minecraft.ChatFormatting;
 import net.minecraft.network.chat.Component;
@@ -16,28 +15,46 @@ public interface TextIcons {
 	Component LOGO = Component.literal("K").setStyle(STYLE);
 	Component VSCODE = Component.literal("V").setStyle(STYLE);
 
-	Component NAME = Component.empty().append(LOGO).append(BATIcons.SMALL_SPACE).append(Component.literal(KubeJS.MOD_NAME));
+	// ponytail: BAT 26.2 isn't published; ascii stand-ins until jarJar can return.
+	Component SMALL_SPACE = Component.literal(" ");
+	Component ERROR = Component.literal("!");
+	Component PLUS = Component.literal("+");
+	Component MINUS = Component.literal("-");
+	Component TILDE = Component.literal("~");
+	Component COPY = Component.literal("C");
+	Component ID = Component.literal("#");
+	Component INFO = Component.literal("i");
+	Component CAMERA = Component.literal("*");
+	Component NO = Component.literal("X");
+	Component YES = Component.literal("Y");
+	Component PROTOTYPE_COMPONENT = Component.literal("P");
+	Component PATCHED_COMPONENT = Component.literal("Q");
+	Component FIRE = Component.literal("F");
+	Component TAG = Component.literal("#");
+	Component WARN = Component.literal("!");
+
+	Component NAME = Component.empty().append(LOGO).append(SMALL_SPACE).append(Component.literal(KubeJS.MOD_NAME));
 
 	String ALL_ICONS = "AKV";
 
 	static Component smallSpace() {
-		return BATIcons.SMALL_SPACE;
+		return SMALL_SPACE;
 	}
 
 	static Component error() {
-		return BATIcons.ERROR;
+		return ERROR;
 	}
 
 	static Component plus() {
-		return BATIcons.PLUS;
+		return PLUS;
 	}
 
 	static Component minus() {
-		return BATIcons.MINUS;
+		return MINUS;
 	}
 
 	static Component tilde() {
-		return BATIcons.TILDE;
+		return TILDE;
 	}
 
 	static Component crafting() {
@@ -45,15 +62,15 @@ public interface TextIcons {
 	}
 
 	static Component copy() {
-		return BATIcons.COPY;
+		return COPY;
 	}
 
 	static Component id() {
-		return BATIcons.ID;
+		return ID;
 	}
 
 	static Component info() {
-		return BATIcons.INFO;
+		return INFO;
 	}
 
 	static Component logo() {
@@ -61,27 +78,27 @@ public interface TextIcons {
 	}
 
 	static Component camera() {
-		return BATIcons.CAMERA;
+		return CAMERA;
 	}
 
 	static Component no() {
-		return BATIcons.NO;
+		return NO;
 	}
 
 	static Component prototypeComponent() {
-		return BATIcons.PROTOTYPE_COMPONENT;
+		return PROTOTYPE_COMPONENT;
 	}
 
 	static Component patchedComponent() {
-		return BATIcons.PATCHED_COMPONENT;
+		return PATCHED_COMPONENT;
 	}
 
 	static Component fire() {
-		return BATIcons.FIRE;
+		return FIRE;
 	}
 
 	static Component tag() {
-		return BATIcons.TAG;
+		return TAG;
 	}
 
 	static Component vscode() {
@@ -89,14 +106,14 @@ public interface TextIcons {
 	}
 
 	static Component warn() {
-		return BATIcons.WARN;
+		return WARN;
 	}
 
 	static Component yes() {
-		return BATIcons.YES;
+		return YES;
 	}
 
 	static Component yes(boolean yes) {
-		return yes ? BATIcons.YES : BATIcons.NO;
+		return yes ? YES : NO;
 	}
 }

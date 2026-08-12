@@ -72,11 +72,11 @@ public interface MinecraftClientKJS extends MinecraftEnvironmentKJS {
 
 	@Nullable
 	default Screen kjs$getCurrentScreen() {
-		return kjs$self().screen;
+		return kjs$self().gui.screen();
 	}
 
 	default void kjs$setCurrentScreen(Screen gui) {
-		kjs$self().setScreen(gui);
+		kjs$self().gui.setScreen(gui);
 	}
 
 	default void kjs$setTitle(String t) {

@@ -12,13 +12,14 @@ import net.minecraft.world.item.DyeColor;
 import org.jspecify.annotations.Nullable;
 
 import java.util.HashMap;
+import java.util.Locale;
 import java.util.Map;
 
 public interface ColorWrapper {
 	Map<String, KubeColor> MAP = new HashMap<>();
 	Map<String, ChatFormatting> TEXT = Util.make(new HashMap<>(), map -> {
 		for (ChatFormatting c : ChatFormatting.values()) {
-			map.put(c.getName(), c);
+			map.put(c.name().toLowerCase(Locale.ROOT), c);
 		}
 	});
 	Map<String, DyeColor> DYE = Util.make(new HashMap<>(), map -> {

@@ -1,6 +1,7 @@
 # changelog
 
 ## Unreleased
+- Port to Minecraft 26.2 / NeoForge 26.2.0.59
 - Fix invalid fluid lookup for fluid tag ingredients
 
 ## [8.0.4] - 2026-07-23

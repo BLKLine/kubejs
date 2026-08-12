@@ -4,7 +4,7 @@ on:
   workflow_dispatch:
   push:
     branches:
-      - "2601"
+      - "2602"
     tags-ignore:
       - "**"
     paths:
@@ -16,7 +16,7 @@ on:
       - "**/accesstransformer.cfg"
   pull_request:
     branches:
-      - "2601"
+      - "2602"
     paths:
       - "gradle/**"
       - "**.java"

@@ -2,23 +2,32 @@ package dev.latvian.mods.kubejs.core.mixin;
 
 import dev.latvian.mods.kubejs.color.KubeColor;
 import net.minecraft.ChatFormatting;
-import org.spongepowered.asm.mixin.Final;
 import org.spongepowered.asm.mixin.Mixin;
-import org.spongepowered.asm.mixin.Shadow;
 
 @Mixin(ChatFormatting.class)
 public abstract class ChatFormattingMixin implements KubeColor {
-	@Shadow
-	@Final
-	private Integer color;
-
 	@Override
 	public int kjs$getARGB() {
-		return color == null ? 0xFF000000 : (0xFF000000 | color);
-	}
-
-	@Override
-	public int kjs$getRGB() {
-		return color == null ? 0 : color;
+		// ponytail: ChatFormatting no longer stores RGB; these are the 26.1 named-color values.
+		int rgb = switch ((ChatFormatting) (Object) this) {
+			case BLACK -> 0x000000;
+			case DARK_BLUE -> 0x0000AA;
+			case DARK_GREEN -> 0x00AA00;
+			case DARK_AQUA -> 0x00AAAA;
+			case DARK_RED -> 0xAA0000;
+			case DARK_PURPLE -> 0xAA00AA;
+			case GOLD -> 0xFFAA00;
+			case GRAY -> 0xAAAAAA;
+			case DARK_GRAY -> 0x555555;
+			case BLUE -> 0x5555FF;
+			case GREEN -> 0x55FF55;
+			case AQUA -> 0x55FFFF;
+			case RED -> 0xFF5555;
+			case LIGHT_PURPLE -> 0xFF55FF;
+			case YELLOW -> 0xFFFF55;
+			case WHITE -> 0xFFFFFF;
+			default -> 0;
+		};
+		return 0xFF000000 | rgb;
 	}
 }

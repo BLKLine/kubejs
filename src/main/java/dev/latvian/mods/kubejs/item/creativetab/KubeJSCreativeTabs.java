@@ -6,6 +6,7 @@ import dev.latvian.mods.kubejs.registry.RegistryObjectStorage;
 import dev.latvian.mods.kubejs.util.RegistryAccessContainer;
 import net.minecraft.core.registries.Registries;
 import net.minecraft.world.item.CreativeModeTab;
+import net.minecraft.world.item.DyeColor;
 import net.minecraft.world.item.ItemStack;
 import net.minecraft.world.item.Items;
 import net.neoforged.neoforge.registries.DeferredRegister;
@@ -19,7 +20,7 @@ public interface KubeJSCreativeTabs {
 		.title(CommonProperties.get().getCreativeModeTabName())
 		.icon(() -> {
 			var is = ItemStack.OPTIONAL_CODEC.parse(RegistryAccessContainer.BUILTIN.json(), CommonProperties.get().creativeModeTabIcon).result().orElse(ItemStack.EMPTY);
-			return is.isEmpty() ? Items.PURPLE_DYE.getDefaultInstance() : is;
+			return is.isEmpty() ? Items.DYE.pick(DyeColor.PURPLE).getDefaultInstance() : is;
 		})
 		.displayItems((params, output) -> {
 			for (var b : RegistryObjectStorage.ITEM) {

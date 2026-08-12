@@ -1,5 +1,6 @@
 package dev.latvian.mods.kubejs.item.creativetab;
 
+import net.minecraft.world.item.DyeColor;
 import net.minecraft.world.item.ItemStack;
 import net.minecraft.world.item.Items;
 
@@ -14,12 +15,12 @@ public interface CreativeTabIconSupplier {
 		public ItemStack get() {
 			try {
 				var i = supplier.getIcon();
-				return i.isEmpty() ? Items.PURPLE_DYE.getDefaultInstance() : i;
+				return i.isEmpty() ? Items.DYE.pick(DyeColor.PURPLE).getDefaultInstance() : i;
 			} catch (Exception ex) {
 				ex.printStackTrace();
 			}
 
-			return Items.PURPLE_DYE.getDefaultInstance();
+			return Items.DYE.pick(DyeColor.PURPLE).getDefaultInstance();
 		}
 	}
 

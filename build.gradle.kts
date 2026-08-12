@@ -1,7 +1,5 @@
-import com.almostreliable.almostgradle.dependency.LoadingMode
-
 plugins {
-	id("net.neoforged.moddev") version "2.0.138"
+	id("net.neoforged.moddev") version "2.0.143"
 	id("com.almostreliable.almostgradle") version "2.1.1"
 	id("idea")
 	// id("me.shedaniel.unified-publishing") version "0.1.+"
@@ -27,6 +25,7 @@ almostgradle.setup {
 	}
 
 	recipeViewers {
+		// ponytail: JEI/REI/EMI are not published for 26.2 yet; re-enable when they are.
 		/*emi {
 			runConfig = true
 			mode = LoadingMode.API
@@ -34,18 +33,18 @@ almostgradle.setup {
 			minecraftVersion = "1.21.1"
 		}*/
 
-		rei {
+		/*rei {
 			runConfig = true
 			mode = LoadingMode.API
 			version = "21.11.814"
 			minecraftVersion = "1.21.1"
-		}
+		}*/
 
-		jei {
+		/*jei {
 			runConfig = true
 			mode = LoadingMode.API
 			version = "29.6.2.31"
-		}
+		}*/
 	}
 }
 
@@ -55,6 +54,20 @@ val gifLibVersion: String by project
 val batVersion: String by project
 
 println("Building version: ${project.version}")
+
+tasks.withType<JavaCompile>().configureEach {
+	options.compilerArgs.addAll(listOf("-Xmaxerrs", "1000"))
+}
+
+sourceSets.main {
+	java {
+		// ponytail: optional recipe-viewer / Architectury integrations need 26.2 deps; compile them once those mods exist.
+		exclude("**/integration/jei/**")
+		exclude("**/integration/rei/**")
+		exclude("**/integration/emi/**")
+		exclude("**/integration/architectury/**")
+	}
+}
 
 neoForge {
 	interfaceInjectionData {
@@ -113,12 +126,13 @@ dependencies {
 			prefer("animated-gif-lib-$gifLibVersion")
 		}
 	})
-	jarJar(implementation("dev.latvian.mods:better-advanced-tooltips") {
+	// ponytail: BAT 2601 mixins crash on 26.2; re-jarJar when a 2602 build exists.
+	/*jarJar(implementation("dev.latvian.mods:better-advanced-tooltips") {
 		version {
 			strictly("[$batVersion,)")
 			prefer(batVersion)
 		}
-	})
+	})*/
 }
 
 publishing {

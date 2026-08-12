@@ -14,7 +14,7 @@ import dev.latvian.mods.kubejs.util.ClassWrapper;
 import net.minecraft.commands.CommandBuildContext;
 import net.minecraft.commands.CommandSourceStack;
 import net.minecraft.commands.arguments.AngleArgument;
-import net.minecraft.commands.arguments.ColorArgument;
+import net.minecraft.commands.arguments.TeamColorArgument;
 import net.minecraft.commands.arguments.ComponentArgument;
 import net.minecraft.commands.arguments.CompoundTagArgument;
 import net.minecraft.commands.arguments.DimensionArgument;
@@ -92,7 +92,7 @@ public enum ArgumentTypeWrappers implements ArgumentTypeWrapper {
 	ITEM_STACK(ItemArgument::item, ItemArgument::getItem),
 	ITEM_PREDICATE(ItemPredicateArgument::itemPredicate, ItemPredicateArgument::getItemPredicate),
 	// message / chat types
-	COLOR(ColorArgument::color, ColorArgument::getColor),
+	COLOR(TeamColorArgument::teamColor, TeamColorArgument::getTeamColor),
 	COMPONENT(ComponentArgument::textComponent, ComponentArgument::getRawComponent),
 	MESSAGE(MessageArgument::message, MessageArgument::getMessage),
 	// nbt
